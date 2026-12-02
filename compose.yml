@@ -1,0 +1,24 @@
+services:
+  app:
+    image: node:slim
+    working_dir: /app
+    user: 1000:1000
+    ports:
+      - 3000:3000
+    volumes:
+      - .:/app
+    command: "npm run dev"
+    depends_on:
+      bdd:
+        condition: service_healthy
+
+  bdd:
+    image: postgres:alpine
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: facepalm
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d facepalm"]
+      interval: 3s
+      timeout: 5s
+      retries: 5
