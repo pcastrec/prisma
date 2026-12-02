@@ -3,7 +3,7 @@
 1. Run `docker run -u 1000:1000 --rm -w /app -v $(pwd):/app -it -p 3000:3000 node:slim bash` pour executer des commandes dans le container.
 2. Run `npm init -y` pour initialiser votre projet.
 3. Run `npm i express` pour installer les dependances.
-4. Run `npm i -D prisma @types/node @types/express` pour installer les dependances requise en developpement.
+4. Run `npm i -D typescript tsx prisma @types/node @types/express` pour installer les dependances requise en developpement.
 5. Run `npx prisma orm init --yes --target postgres --authoring psl` pour installer prisma8.
 6. Edit [`package.json`](package.json)
 ```json
@@ -73,7 +73,7 @@ app.get('/users', async (req, res) => {
 app.listen(3000)
 ```
 11. Sortir du container.
-12. Run `docker compose up [-d]`
+12. Run `docker compose up -d`
 13. Run `docker compose exec app bash` pour executer des commandes.
 14. Run `npm run contract:emit` pour emettre le contract.
 15. Run `npm run migration:plan` pour preparer la migration.
